@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Test - Rakthdhan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .test-button {
+            background: #4338ca;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px 10px 0;
+        }
+        .test-button:hover {
+            background: #312e81;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+        .success {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            color: #2e7d32;
+        }
+        .error {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            color: #c62828;
+        }
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            color: #1565c0;
+        }
+        pre {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🩸 Backend Connection Test</h1>
+        
+        <button class="test-button" onclick="testBackendConnection()">Test Backend Connection</button>
+        <button class="test-button" onclick="fetchDonors()">Fetch All Donors</button>
+        <button class="test-button" onclick="checkDonorCount()">Check Donor Count</button>
+        <button class="test-button" onclick="clearResults()">Clear Results</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        function showResult(message, type = 'info') {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="result ${type}"><pre>${message}</pre></div>`;
+        }
+
+        function clearResults() {
+            document.getElementById('result').innerHTML = '';
+        }
+
+        async function testBackendConnection() {
+            showResult('Testing backend connection...', 'info');
+            try {
+                const response = await fetch(`${API_URL}/admin/stats`);
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult(`✓ Backend is connected!\n\nStats:\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(`✗ Backend returned status ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult(`✗ Cannot connect to backend at ${API_URL}\n\nError: ${error.message}\n\nMake sure:\n1. Backend server is running\n2. NodeJS is installed\n3. Run: node server.js in the backend folder`, 'error');
+            }
+        }
+
+        async function fetchDonors() {
+            showResult('Fetching donors...', 'info');
+            try {
+                const response = await fetch(`${API_URL}/users`);
+                if (!response.ok) {
+                    showResult(`✗ Error: HTTP ${response.status}`, 'error');
+                    return;
+                }
+                const data = await response.json();
+                
+                if (data.success && data.users && data.users.length > 0) {
+                    showResult(`✓ Found ${data.users.length} donors!\n\n${JSON.stringify(data.users.slice(0, 3), null, 2)}\n\n... and ${data.users.length - 3} more`, 'success');
+                } else if (data.success && (!data.users || data.users.length === 0)) {
+                    showResult(`⚠ No donors found in database.\n\nPlease register donors first before searching.`, 'error');
+                } else {
+                    showResult(`✗ Unexpected response:\n${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(`✗ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkDonorCount() {
+            showResult('Checking donor count...', 'info');
+            try {
+                const response = await fetch(`${API_URL}/users`);
+                const data = await response.json();
+                const count = (data.users && data.users.length) || 0;
+                showResult(`Total Donors in Database: ${count}\n\nBlood Groups Distribution:\n${getBGDistribution(data.users || [])}`, 'success');
+            } catch (error) {
+                showResult(`✗ Error: ${error.message}`, 'error');
+            }
+        }
+
+        function getBGDistribution(users) {
+            const distribution = {};
+            users.forEach(user => {
+                distribution[user.blood] = (distribution[user.blood] || 0) + 1;
+            });
+            return Object.entries(distribution)
+                .map(([bg, count]) => `${bg}: ${count}`)
+                .join('\n');
+        }
+    </script>
+</body>
+</html>

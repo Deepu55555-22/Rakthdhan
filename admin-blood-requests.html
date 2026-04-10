@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Requests - Admin Dashboard | Rakthdhan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #f5f7ff 0%, #e6eeff 100%);
+            color: #111827;
+        }
+
+        .admin-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            padding: 20px 26px;
+            margin-bottom: 24px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.96);
+            border: 1px solid rgba(148,163,184,0.18);
+            box-shadow: 0 26px 60px rgba(15,23,42,0.08);
+        }
+
+        .page-topbar h1 {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .page-topbar p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .page-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .page-actions a,
+        .page-actions button {
+            border: none;
+            border-radius: 999px;
+            background: #4338ca;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .page-actions a:hover,
+        .page-actions button:hover {
+            background: #312e81;
+            transform: translateY(-1px);
+        }
+
+        .filter-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 22px;
+            border-radius: 22px;
+            border: 1px solid rgba(148,163,184,0.18);
+            box-shadow: 0 20px 50px rgba(15,23,42,0.06);
+        }
+
+        .filter-panel select,
+        .filter-panel button {
+            width: 100%;
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            color: #334155;
+            background: white;
+        }
+
+        .filter-panel button {
+            border: none;
+            background: #4338ca;
+            color: white;
+            cursor: pointer;
+        }
+
+        .filter-panel button:hover {
+            background: #312e81;
+        }
+
+        .stats-section {
+            margin-bottom: 24px;
+        }
+
+        .stats-section h2 {
+            color: #111827;
+            margin-bottom: 18px;
+            font-size: 1.2rem;
+        }
+
+        #requests-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 16px 35px rgba(15,23,42,0.06);
+            border: 1px solid rgba(148,163,184,0.15);
+        }
+
+        .stat-blood-type {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 12px;
+        }
+
+        .stat-info p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin: 6px 0;
+            line-height: 1.6;
+        }
+
+        .requests-section {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: 0 26px 60px rgba(15,23,42,0.08);
+            border: 1px solid rgba(148,163,184,0.16);
+        }
+
+        .requests-section h2 {
+            color: #111827;
+            margin-bottom: 18px;
+            font-size: 1.35rem;
+        }
+
+        #all-requests-container {
+            display: grid;
+            gap: 18px;
+        }
+
+        .admin-request-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 22px;
+            padding: 22px;
+            border: 1px solid rgba(148,163,184,0.18);
+            box-shadow: 0 18px 42px rgba(15,23,42,0.06);
+        }
+
+        .request-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .request-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .blood-type-badge {
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            background: #4338ca;
+            padding: 12px 16px;
+            border-radius: 14px;
+            min-width: 72px;
+            text-align: center;
+        }
+
+        .request-details p {
+            margin: 0;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .request-title {
+            font-size: 1rem;
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .hospital-name {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .status-indicator {
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-indicator.pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-indicator.fulfilled {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-indicator.cancelled {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .request-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .request-info div {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 16px;
+            border: 1px solid rgba(148,163,184,0.14);
+        }
+
+        .request-info strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .request-info p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .request-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .status-dropdown {
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.95rem;
+            min-width: 180px;
+            cursor: pointer;
+        }
+
+        .status-dropdown:hover {
+            border-color: #4338ca;
+        }
+
+        @media (max-width: 768px) {
+            .page-topbar,
+            .filter-panel,
+            .requests-section {
+                padding: 18px;
+            }
+
+            .request-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 26px 60px rgba(15,23,42,0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #111827;
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            font-size: 28px;
+            cursor: pointer;
+            color: #64748b;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #334155;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4338ca;
+            box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.1);
+        }
+
+        .btn-primary {
+            background: #4338ca;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background: #312e81;
+        }
+
+        .status-indicator.completed {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-indicator.assigned {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .donor-info {
+            background: #f8faff;
+            border: 1px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .donor-info h4 {
+            margin: 0 0 8px 0;
+            color: #4338ca;
+            font-size: 0.95rem;
+        }
+
+        .donor-info p {
+            margin: 4px 0;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="page-topbar">
+            <div>
+                <h1>Donor Search & Blood Request Management</h1>
+                <p>Search for donors by blood type, state, and city. Monitor blood requests below.</p>
+            </div>
+            <div class="page-actions">
+                <a href="admin-home.html">Back to Home</a>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="filter-panel">
+            <select id="request-filter-blood">
+                <option value="">Filter by Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+            <select id="request-filter-state">
+                <option value="">Filter by State</option>
+            </select>
+            <select id="request-filter-city" disabled>
+                <option value="">Filter by City</option>
+            </select>
+            <button class="search-btn" onclick="applyRequestFilters()">Search</button>
+            <button class="clear-btn" onclick="clearRequestFilters()">Clear</button>
+        </div>
+
+        <div class="stats-section">
+            <h2>Request Statistics by Blood Type</h2>
+            <div id="requests-stats">
+                <p>Loading statistics...</p>
+            </div>
+        </div>
+
+        <div class="requests-section">
+            <h2>Pending & Approved Requests</h2>
+            <div id="all-requests-container">
+                <p style="color: #999; text-align: center; padding: 30px;">Loading requests...</p>
+            </div>
+        </div>
+
+        <!-- Completed Requests Section -->
+        <div class="requests-section">
+            <h2>Completed Requests & Donor Assignments</h2>
+            <div id="completed-requests-container">
+                <p style="color: #999; text-align: center; padding: 30px;">Loading completed requests...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complete Request Modal -->
+    <div id="completeRequestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign Donor to Request</h3>
+                <span class="modal-close" onclick="closeCompleteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="request-details">
+                    <p>Loading request details...</p>
+                </div>
+                <form id="completeRequestForm">
+                    <div class="form-group">
+                        <label for="donorEmail">Select Donor:</label>
+                        <select id="donorEmail" required>
+                            <option value="">Choose a donor...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unitsDonated">Units Donated:</label>
+                        <input type="number" id="unitsDonated" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donationDate">Donation Date:</label>
+                        <input type="datetime-local" id="donationDate" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Assign Donor</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-requests.js"></script>
+</body>
+</html>

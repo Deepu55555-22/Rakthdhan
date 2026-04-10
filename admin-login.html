@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Rakthdhan Blood Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .login-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .logo {
+            font-size: 3rem;
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .demo-credentials {
+            background: #f0f8ff;
+            border-left: 4px solid #0056b3;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .demo-credentials h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0056b3;
+        }
+
+        .demo-credentials p {
+            margin: 0.3rem 0;
+        }
+
+        .demo-credentials code {
+            background: #fff;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+        }
+
+        .loading.show {
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+            </div>
+            <h1>Admin Portal</h1>
+            <p>Rakthdhan Blood Management System</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required placeholder="Enter admin username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter admin password">
+            </div>
+
+            <button type="submit" class="login-btn">
+                <span class="loading" id="loadingSpinner"><i class="fas fa-spinner fa-spin"></i></span>
+                Sign In
+            </button>
+        </form>
+
+        <div class="demo-credentials">
+            <h4>🔐 Secured Admin Access</h4>
+            <p style="font-size: 0.9rem; color: #333;">
+                <i class="fas fa-lock"></i> Only authorized administrators can access this portal.
+            </p>
+            <p style="font-size: 0.8rem; margin-top: 0.8rem; color: #666;">
+                Contact your system administrator for access credentials.
+            </p>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Handle admin login form submission
+         */
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            // Reset error message
+            errorMessage.classList.remove('show');
+            errorMessage.textContent = '';
+
+            // Show loading spinner
+            loadingSpinner.classList.add('show');
+
+            // Simulate authentication delay
+            setTimeout(() => {
+                // Secure demo credentials validation
+                if (username === 'admin' && password === 'BloodBridge#Secure99') {
+                    // Store admin credentials in localStorage
+                    const adminData = {
+                        username: username,
+                        email: 'admin@rakthdhan.com',
+                        role: 'admin',
+                        token: generateAuthToken(),
+                        lastLogin: new Date().toISOString()
+                    };
+
+                    localStorage.setItem('adminCredentials', JSON.stringify(adminData));
+
+                    // Redirect to admin home page
+                    window.location.href = 'admin-home.html';
+                } else {
+                    // Show error message
+                    errorMessage.textContent = 'Invalid credentials. Access denied.';
+                    errorMessage.classList.add('show');
+                    loadingSpinner.classList.remove('show');
+
+                    // Clear password field
+                    document.getElementById('password').value = '';
+                }
+            }, 1000);
+        }
+
+        /**
+         * Generate a mock authentication token
+         * In production, this would be provided by the backend
+         */
+        function generateAuthToken() {
+            return 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' +
+                   btoa(JSON.stringify({
+                       username: 'admin',
+                       role: 'admin',
+                       iat: Math.floor(Date.now() / 1000),
+                       exp: Math.floor(Date.now() / 1000) + (24 * 60 * 60)
+                   })) +
+                   '.demo-signature';
+        }
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const adminCredentials = localStorage.getItem('adminCredentials');
+            if (adminCredentials) {
+                window.location.href = 'admin-home.html';
+            }
+        });
+    </script>
+</body>
+</html>

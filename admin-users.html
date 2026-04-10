@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Users | Rakthdhan</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #f6f8ff 0%, #eef4ff 100%);
+            color: #0f172a;
+        }
+
+        .admin-page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            background: rgba(255,255,255,0.96);
+            border-radius: 24px;
+            padding: 22px 26px;
+            border: 1px solid rgba(148,163,184,0.18);
+            box-shadow: 0 26px 60px rgba(15,23,42,0.08);
+            margin-bottom: 24px;
+        }
+
+        .page-topbar h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .page-topbar p {
+            margin: 8px 0 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .page-topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .page-topbar a,
+        .page-topbar button {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 20px;
+            background: #4338ca;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .page-topbar a:hover,
+        .page-topbar button:hover {
+            background: #312e81;
+            transform: translateY(-1px);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .card-stat {
+            background: white;
+            border-radius: 22px;
+            border: 1px solid rgba(148,163,184,0.18);
+            padding: 22px;
+            box-shadow: 0 22px 48px rgba(15,23,42,0.08);
+        }
+
+        .card-stat h2 {
+            margin: 0 0 10px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #334155;
+        }
+
+        .card-stat .count {
+            margin: 0;
+            font-size: 2.8rem;
+            color: #4338ca;
+            font-weight: 700;
+        }
+
+        .card-stat p {
+            margin: 10px 0 0;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .toolbar input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            color: #334155;
+            background: white;
+            box-shadow: inset 0 1px 2px rgba(15,23,42,0.04);
+        }
+
+        .toolbar button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            background: #4338ca;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(67,56,202,0.18);
+        }
+
+        .toolbar button:hover {
+            background: #312e81;
+        }
+
+        .users-table-container {
+            background: white;
+            border-radius: 24px;
+            overflow-x: auto;
+            border: 1px solid rgba(148,163,184,0.14);
+            box-shadow: 0 24px 60px rgba(15,23,42,0.08);
+        }
+
+        table.users-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        table.users-table thead {
+            background: #eef2ff;
+        }
+
+        table.users-table th,
+        table.users-table td {
+            border-bottom: 1px solid rgba(148,163,184,0.18);
+            padding: 16px 18px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        table.users-table th {
+            color: #334155;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 0.82rem;
+        }
+
+        table.users-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .placeholder {
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .action-btn {
+            padding: 8px 14px;
+            background: #c41e3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.25s ease;
+        }
+
+        .action-btn:hover {
+            background: #a01830;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #c41e3a;
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .close-modal:hover {
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 5px rgba(196, 30, 58, 0.2);
+        }
+
+        .modal-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .modal-buttons button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.25s ease;
+        }
+
+        .btn-submit {
+            background: #c41e3a;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #a01830;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e1;
+        }
+
+        .message {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .message-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 860px) {
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-page">
+        <div class="page-topbar">
+            <div>
+                <h1>Users Management</h1>
+                <p>Professional interface for donor data review and filtering.</p>
+            </div>
+            <div class="page-topbar-actions">
+                <a href="admin-home.html">← Back to Home</a>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="card-stat">
+                <h2>Total Users</h2>
+                <p class="count" id="user-count">0</p>
+                <p>Number of active users currently stored in the database.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input id="users-search" type="text" placeholder="Search by name, email, phone, city, state or blood group" />
+            <button id="refresh-users">Refresh</button>
+        </div>
+
+        <div class="users-table-container">
+            <table class="users-table" aria-label="Users table">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Blood Group</th>
+                        <th>State</th>
+                        <th>City</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body">
+                    <tr><td colspan="6" class="placeholder">Loading users...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Change Password</h2>
+                <button class="close-modal" onclick="closePasswordModal()">&times;</button>
+            </div>
+            <form id="changePasswordForm" onsubmit="submitPasswordChange(event)">
+                <div class="form-group">
+                    <label for="userEmail">User Email:</label>
+                    <input type="email" id="userEmail" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password:</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password (min 6 chars)" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                </div>
+                <div id="passwordMessage" class="message" style="display: none;"></div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-submit">Change Password</button>
+                    <button type="button" class="btn-cancel" onclick="closePasswordModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-users.js"></script>
+</body>
+</html>

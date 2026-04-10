@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - Rakthdhan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                <span>Rakthdhan</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="request.html">Request</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="admin-login.html" class="admin-btn"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="request-hero">
+        <div class="container">
+            <h1>Request Blood</h1>
+            <p>When you need blood, we're here to help connect you with donors.</p>
+        </div>
+    </section>
+
+    <section class="request-form">
+        <div class="container">
+            <h2>Blood Request Form</h2>
+            <form id="blood-request-form">
+                <div class="form-group">
+                    <label for="patient-name">Patient Name *</label>
+                    <input type="text" id="patient-name" name="patient-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="blood-type">Blood Type Required *</label>
+                    <select id="blood-type" name="blood-type" required>
+                        <option value="">Select Blood Type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="units-needed">Units Needed *</label>
+                    <input type="number" id="units-needed" name="units-needed" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="hospital-name">Hospital Name *</label>
+                    <input type="text" id="hospital-name" name="hospital-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="hospital-address">Hospital Address *</label>
+                    <textarea id="hospital-address" name="hospital-address" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="request-state">State *</label>
+                    <select id="request-state" name="request-state" required>
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="request-city">City *</label>
+                    <select id="request-city" name="request-city" disabled required>
+                        <option value="">Select City</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contact-name">Contact Person Name *</label>
+                    <input type="text" id="contact-name" name="contact-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Contact Phone Number *</label>
+                    <input type="tel" id="contact-phone" name="contact-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Contact Email</label>
+                    <input type="email" id="contact-email" name="contact-email">
+                </div>
+                <div class="form-group">
+                    <label for="urgency">Urgency Level *</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="">Select Urgency</option>
+                        <option value="low">Low - Within 1 week</option>
+                        <option value="medium">Medium - Within 3 days</option>
+                        <option value="high">High - Within 24 hours</option>
+                        <option value="critical">Critical - Immediate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Reason for Request</label>
+                    <textarea id="reason" name="reason" placeholder="Please provide details about why blood is needed"></textarea>
+                </div>
+                <button type="submit" class="btn primary">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="emergency-contact">
+        <div class="container">
+            <h2>Emergency Contact</h2>
+            <p>For urgent blood requests, call our 24/7 emergency hotline:</p>
+            <div class="emergency-info">
+                <i class="fas fa-phone-alt"></i>
+                <span>+91 6300103141</span>
+            </div>
+            <p>Available 24 hours a day, 7 days a week.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rakthdhan</h3>
+                    <p>Saving lives through blood donation since 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="donate.html">How to Donate</a></li>
+                        <li><a href="request.html">Request Blood</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i>+91 6300103141</p>
+                    <p><i class="fas fa-envelope"></i> rakthdhanhelpdesk@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Andhra Pradesh, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rakthdhan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        /**
+         * Blood Request Form Submission
+         * Integrates with Admin Panel Notification System
+         */
+        const API_URL = 'http://localhost:5000';
+
+        function normalizePhoneNumber(value) {
+            const raw = String(value || '').trim();
+            if (!raw) return '';
+            const digits = raw.replace(/\D/g, '');
+
+            if (digits.length === 10) {
+                return `+91${digits}`;
+            }
+            if (digits.length === 11 && digits.startsWith('0')) {
+                return `+91${digits.slice(1)}`;
+            }
+            if (digits.length === 12 && digits.startsWith('91')) {
+                return `+${digits}`;
+            }
+            if (raw.startsWith('+')) {
+                return raw;
+            }
+            return raw;
+        }
+
+        // Initialize state/city dropdowns for request form
+        document.addEventListener('DOMContentLoaded', () => {
+            initStateCityDropdowns('request-state', 'request-city');
+        });
+
+        document.getElementById('blood-request-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get user's registered phone from session
+            const sessionData = JSON.parse(localStorage.getItem('userSession') || '{}');
+            const rawUserPhone = sessionData.phone || '';
+            const userPhone = normalizePhoneNumber(rawUserPhone); // User's registered phone
+
+            // Collect form data
+const selectedState = document.getElementById('request-state').value;
+                const selectedCity = document.getElementById('request-city').value;
+
+                const formData = {
+                    id: Date.now().toString(),
+                    requesterName: document.getElementById('contact-name').value,
+                    patientName: document.getElementById('patient-name').value,
+                    bloodGroup: document.getElementById('blood-type').value,
+                    unitsNeeded: parseInt(document.getElementById('units-needed').value),
+                    hospital: document.getElementById('hospital-name').value,
+                    address: document.getElementById('hospital-address').value,
+                    state: selectedState,
+                    city: selectedCity,
+                    location: `${selectedCity || ''}${selectedCity && selectedState ? ', ' : ''}${selectedState || ''}`,
+                    urgency: document.getElementById('urgency').value.split(' - ')[0].toLowerCase(),
+                    medicalCondition: document.getElementById('reason').value,
+                    phone: normalizePhoneNumber(document.getElementById('contact-phone').value),  // Contact person's phone
+                    userPhone: userPhone,  // User's registered phone from profile
+                    email: document.getElementById('contact-email').value,
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                };
+
+            let submitBtn;
+            let originalText;
+
+            try {
+                // Show loading state
+                submitBtn = e.target.querySelector('button[type="submit"]');
+                originalText = submitBtn ? submitBtn.textContent : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting...';
+                }
+
+                // Send to backend API
+                console.log('📤 Submitting blood request to API...', formData);
+                const response = await fetch(`${API_URL}/blood-requests`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                console.log('📨 Response status:', response.status);
+                const result = await response.json();
+                console.log('📨 Response body:', result);
+
+                if (response.ok) {
+                    console.log('✅ Request saved successfully!');
+                    
+                    // Show success message
+                    showSuccessNotification(formData);
+                    
+                    // Reset form
+                    document.getElementById('blood-request-form').reset();
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    throw new Error(`HTTP error! status: ${response.status} - ${result.message}`);
+                }
+            } catch (error) {
+                console.error('❌ Error submitting blood request:', error);
+                console.error('❌ Error details:', error.message);
+                console.warn('⚠️  Falling back to localStorage...');
+                
+                // Try fallback: save to localStorage and show demo notification
+                saveRequestLocally(formData);
+                showSuccessNotification(formData, true);
+                
+                // Reset form after short delay
+                setTimeout(() => {
+                    document.getElementById('blood-request-form').reset();
+                    window.location.href = 'index.html';
+                }, 2000);
+            } finally {
+                // Restore button state
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            }
+        });
+
+        /**
+         * Show success notification modal
+         */
+        function showSuccessNotification(formData, offline = false) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            `;
+
+            modal.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 2rem;
+                    border-radius: 12px;
+                    max-width: 500px;
+                    text-align: center;
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                ">
+                    <div style="
+                        font-size: 3rem;
+                        color: #28a745;
+                        margin-bottom: 1rem;
+                    ">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 style="color: #333; margin-bottom: 1rem;">Request Submitted Successfully!</h2>
+                    <div style="
+                        background: #f0f8ff;
+                        padding: 1rem;
+                        border-radius: 8px;
+                        margin-bottom: 1.5rem;
+                        text-align: left;
+                        color: #333;
+                    ">
+                        <p><strong>Blood Group Required:</strong> ${formData.bloodGroup}</p>
+                        <p><strong>Units Needed:</strong> ${formData.unitsNeeded} units</p>
+                        <p><strong>Patient:</strong> ${formData.patientName}</p>
+                        <p><strong>Urgency:</strong> <span style="color: ${formData.urgency === 'critical' ? '#dc3545' : '#ffc107'}; font-weight: 600;">${formData.urgency.toUpperCase()}</span></p>
+                        <p><strong>Location:</strong> ${formData.location}</p>
+                    </div>
+                    <div style="
+                        background: #fff3cd;
+                        border-left: 4px solid #ffc107;
+                        padding: 1rem;
+                        margin-bottom: 1.5rem;
+                        text-align: left;
+                        color: #333;
+                    ">
+                        <p style="margin: 0;">
+                            <strong style="color: #ffc107;">🔔 Admin Notification Sent</strong>
+                        </p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">
+                            ${offline ? 'Request saved locally because the backend is unavailable. It will appear in the admin dashboard when the admin page is opened on the same system.' : 'Our dedicated admin team has been notified of your blood request. Eligible donors in your area will be contacted immediately.'}
+                        </p>
+                    </div>
+                    <div style="
+                        background: #e7f3ff;
+                        border-left: 4px solid #0056b3;
+                        padding: 1rem;
+                        text-align: left;
+                        color: #333;
+                    ">
+                        <p style="margin: 0;"><strong>Next Steps:</strong></p>
+                        <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem;">
+                            <li>Confirm your contact information with the hospital</li>
+                            <li>Ready the medical reports for eligible donors</li>
+                            <li>Our team will update you within 2 hours</li>
+                            <li>Emergency: Call +91 6300103141</li>
+                        </ul>
+                    </div>
+                    <p style="color: #666; font-size: 0.9rem; margin-top: 1.5rem;">
+                        Redirecting to home page in 2 seconds...
+                    </p>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        /**
+         * Save request to localStorage (for offline support)
+         */
+        function saveRequestLocally(formData) {
+            try {
+                const requests = JSON.parse(localStorage.getItem('bloodRequests') || '[]');
+                requests.push(formData);
+                localStorage.setItem('bloodRequests', JSON.stringify(requests));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+        }
+
+
+
+        /**
+         * Set default location to require hospital in city format
+         */
+        document.getElementById('hospital-address').addEventListener('blur', function() {
+            if (this.value && !this.value.includes(',')) {
+                alert('Please include city name in the address. Format: "Address, City"');
+            }
+        });
+    </script>
+</body>
+</html>

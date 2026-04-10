@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Rakthdhan Blood Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f7fa;
+            margin-top: 60px;
+        }
+
+        .admin-sidebar {
+            width: 260px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-sidebar h3 {
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-sidebar ul {
+            list-style: none;
+        }
+
+        .admin-sidebar a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-sidebar a:hover,
+        .admin-sidebar a.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: #ff6b6b;
+        }
+
+        .admin-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h1 {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid#dc3545;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #dc3545;
+        }
+
+        .notifications-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .notifications-section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notification-badge {
+            badge: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .notification-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #dc3545;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-item.new {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .notification-content h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-time {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .notification-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-approve {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #218838;
+        }
+
+        .btn-reject {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #c82333;
+        }
+
+        .btn-view {
+            background: #0056b3;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #003d82;
+        }
+
+        .requests-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .requests-table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .requests-table th {
+            padding: 1rem;
+            text-align: left;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .requests-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            color: #555;
+        }
+
+        .requests-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .status-approved {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-rejected {
+            background: #dc3545;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: #333;
+            margin: 0;
+        }
+
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .no-notifications {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        .no-notifications i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .admin-content {
+                margin-left: 0;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .notification-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .notification-actions {
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                <span>Rakthdhan Admin</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" id="logout-btn">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="#" class="menu-link active" data-page="dashboard">
+                    <i class="fas fa-dashboard"></i> Dashboard
+                </a></li>
+                <li><a href="#" class="menu-link" data-page="requests">
+                    <i class="fas fa-bell"></i> Blood Requests
+                </a></li>
+                <li><a href="#" class="menu-link" data-page="users">
+                    <i class="fas fa-users"></i> Manage Users
+                </a></li>
+                <li><a href="#" class="menu-link" data-page="analytics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a></li>
+            </ul>
+
+            <h3>Settings</h3>
+            <ul>
+                <li><a href="#" class="menu-link" data-page="settings">
+                    <i class="fas fa-cog"></i> Admin Settings
+                </a></li>
+                <li><a href="#" id="logout-link">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-page" class="page active">
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Last updated: <span id="last-updated">Now</span></p>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Total Donors</h3>
+                        <div class="number" id="total-donors">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Requests</h3>
+                        <div class="number" id="active-requests">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Approvals</h3>
+                        <div class="number notification-badge" id="pending-approvals">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Approved Requests</h3>
+                        <div class="number" id="approved-requests">0</div>
+                    </div>
+                </div>
+
+                <!-- Recent Notifications -->
+                <div class="notifications-section">
+                    <h2>
+                        <i class="fas fa-bell"></i>
+                        Recent Blood Requests
+                        <span class="notification-badge" id="unread-count">0</span>
+                    </h2>
+                    <div id="notifications-list">
+                        <div class="no-notifications">
+                            <i class="fas fa-inbox"></i>
+                            <p>No blood requests at the moment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requests Management Section -->
+            <div id="requests-page" class="page" style="display:none;">
+                <div class="admin-header">
+                    <h1>Blood Requests Management</h1>
+                </div>
+                <div style="background: white; padding: 1.2rem 2rem 0.5rem 2rem; border-radius: 12px 12px 0 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 0.5rem;">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; align-items: end;">
+                        <select id="request-filter-blood">
+                            <option value="">Blood Group (any)</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <select id="request-filter-state">
+                            <option value="">State (any)</option>
+                        </select>
+                        <select id="request-filter-city" disabled>
+                            <option value="">City (any)</option>
+                        </select>
+                        <button class="search-btn" onclick="applyRequestFilters()" style="min-width: 120px;">Search</button>
+                        <button class="clear-btn" onclick="clearRequestFilters()" style="min-width: 120px;">Clear</button>
+                    </div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <table class="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Requester Name</th>
+                                <th>Blood Group</th>
+                                <th>Units Needed</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requests-tbody">
+                            <tr>
+                                <td colspan="7" style="text-align:center; padding: 2rem; color: #999;">
+                                    Loading requests...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Management Section -->
+            <div id="users-page" class="page" style="display:none;">
+                <div class="admin-header">
+                    <h1>User Management</h1>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <table class="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Blood Group</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <tr>
+                                <td colspan="6" style="text-align:center; padding: 2rem; color: #999;">
+                                    Loading users...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-page" class="page" style="display:none;">
+                <div class="admin-header">
+                    <h1>Platform Analytics</h1>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h3>Blood Group Distribution</h3>
+                    <canvas id="bloodGroupChart" height="100"></canvas>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-page" class="page" style="display:none;">
+                <div class="admin-header">
+                    <h1>Admin Settings</h1>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h3>Admin Account Information</h3>
+                    <p><strong>Username:</strong> <span id="admin-username">Admin</span></p>
+                    <p><strong>Email:</strong> <span id="admin-email">admin@rakthdhan.com</span></p>
+                    <p><strong>Last Login:</strong> <span id="admin-last-login">Today</span></p>
+                    <hr>
+                    <button class="btn primary" style="margin-top: 1rem;">Change Password</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Request Details -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Blood Request Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="modal-body">
+                <!-- Details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

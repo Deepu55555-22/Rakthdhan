@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Rakthdhan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                <span>Rakthdhan</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="request.html">Request</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" id="logout-btn">Logout</a></li>                <li><a href="admin-login.html" class="admin-btn"><i class="fas fa-shield-alt"></i> Admin</a></li>            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <h1 id="welcome-message">Welcome to Your Dashboard</h1>
+
+            <div class="dashboard-summary-cards">
+                <div class="summary-card">
+                    <p class="summary-title">My Blood Group</p>
+                    <h3 id="summary-blood-group">O+</h3>
+                </div>
+                <div class="summary-card">
+                    <p class="summary-title">Location</p>
+                    <h3 id="summary-location">New York, USA</h3>
+                </div>
+                <div class="summary-card">
+                    <p class="summary-title">Total Donations</p>
+                    <h3 id="summary-total-donations">5</h3>
+                </div>
+                <div class="summary-card">
+                    <p class="summary-title">Next Eligible</p>
+                    <h3 id="summary-next-eligible">2023-12-10</h3>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <section class="profile-section">
+                <h2><i class="fas fa-user"></i> Profile Details</h2>
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <p><strong>Name:</strong> <span id="user-name">John Doe</span></p>
+                        <p><strong>Blood Group:</strong> <span id="blood-group">O+</span></p>
+                        <p><strong>Location:</strong> <span id="location">New York, USA</span></p>
+                    </div>
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motivational Quotes Section -->
+            <section class="motivational-quotes">
+                <h2><i class="fas fa-quote-left"></i> Motivation for Donors</h2>
+                <div class="quote-container">
+                    <blockquote id="daily-quote">
+                        "Blood donation is a vital part of healthcare. Your donation can save up to three lives and make a real difference in someone's world."
+                    </blockquote>
+                    <cite>- World Health Organization</cite>
+                </div>
+                <div class="quote-navigation">
+                    <button id="prev-quote" class="quote-btn"><i class="fas fa-chevron-left"></i></button>
+                    <span id="quote-counter">1 / 5</span>
+                    <button id="next-quote" class="quote-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Donation Tracking Section -->
+            <section class="donation-tracking">
+                <h2><i class="fas fa-calendar-check"></i> Donation Activity</h2>
+                <div class="tracking-cards">
+                    <div class="card">
+                        <h3>Last Donation</h3>
+                        <p id="last-donation">2023-10-15</p>
+                    </div>
+                    <div class="card">
+                        <h3>Next Eligible Date</h3>
+                        <p id="next-eligible">2023-12-10</p>
+                    </div>
+                    <div class="card">
+                        <h3>Days Remaining</h3>
+                        <p id="days-remaining">25 days</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Donations</h3>
+                        <p id="total-donations">5</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blood Demand Prediction System -->
+            <section class="demand-prediction-section">
+                <h2><i class="fas fa-chart-line"></i> Blood Demand Prediction System</h2>
+                <div class="demand-prediction-card">
+                    <div class="demand-prediction-header">
+                        <h3>Predicted blood demand by region</h3>
+                        <p>Demand is calculated from blood request counts in the system.</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="demand-table" id="demand-prediction-table">
+                            <thead>
+                                <tr>
+                                    <th>Country</th>
+                                    <th>State</th>
+                                    <th>Blood Group</th>
+                                    <th>Demand Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>India</td>
+                                    <td>Andhra Pradesh</td>
+                                    <td>O+</td>
+                                    <td class="demand-cell high">🔴 High</td>
+                                </tr>
+                                <tr>
+                                    <td>India</td>
+                                    <td>Telangana</td>
+                                    <td>A+</td>
+                                    <td class="demand-cell medium">🟡 Medium</td>
+                                </tr>
+                                <tr>
+                                    <td>USA</td>
+                                    <td>California</td>
+                                    <td>B+</td>
+                                    <td class="demand-cell high">🔴 High</td>
+                                </tr>
+                                <tr>
+                                    <td>UK</td>
+                                    <td>England</td>
+                                    <td>AB-</td>
+                                    <td class="demand-cell low">🟢 Low</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="demand-summary" id="demand-prediction-summary">
+                        Currently, O+ blood group has high demand in Andhra Pradesh, India. In California, USA, B+ blood demand is also high. Meanwhile, AB- demand remains low in England, UK. Based on this data, donors in these regions are encouraged to donate soon.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Badge System -->
+            <section class="badge-system">
+                <h2><i class="fas fa-award"></i> Achievement Badges</h2>
+                <div class="badges">
+                    <div class="badge" id="first-donation">
+                        <i class="fas fa-trophy"></i>
+                        <span>First Donation</span>
+                        <div class="badge-progress">
+                            <div class="progress-bar" id="first-donation-progress"></div>
+                        </div>
+                    </div>
+                    <div class="badge" id="regular-donor">
+                        <i class="fas fa-star"></i>
+                        <span>Regular Donor</span>
+                        <div class="badge-progress">
+                            <div class="progress-bar" id="regular-donor-progress"></div>
+                        </div>
+                    </div>
+                    <div class="badge" id="hero-donor">
+                        <i class="fas fa-medal"></i>
+                        <span>Hero Donor</span>
+                        <div class="badge-progress">
+                            <div class="progress-bar" id="hero-donor-progress"></div>
+                        </div>
+                    </div>
+                    <div class="badge" id="lifesaver">
+                        <i class="fas fa-heart"></i>
+                        <span>Life Saver</span>
+                        <div class="badge-progress">
+                            <div class="progress-bar" id="lifesaver-progress"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="badge-stats">
+                    <p id="badge-message">Keep donating to unlock more achievements!</p>
+                </div>
+            </section>
+
+            <!-- State-wise Requirements Graph -->
+            <section class="requirements-graph">
+                <h2><i class="fas fa-chart-bar"></i> Blood Requirements Across Indian States</h2>
+                <canvas id="requirementsChart"></canvas>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                <div class="action-buttons">
+                    <a href="request.html" class="btn primary">
+                        <i class="fas fa-hand-holding-heart"></i> Request Blood
+                    </a>
+                    <a href="donate.html" class="btn secondary">
+                        <i class="fas fa-tint"></i> Donate Blood
+                    </a>
+                    <button class="btn danger" id="logout-action">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "email_provider": "gmail",
+  "gmail": {
+    "user": "Rakthdhanhelpdesk@gmail.com",
+    "app_password": "your_16_character_app_password_here"
+  },
+  "mailtrap": {
+    "user": "your_mailtrap_user",
+    "password": "your_mailtrap_password"
+  },
+  "notes": "Set email_provider to 'gmail' or 'mailtrap'. Update credentials in the corresponding section."
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Rakthdhan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                <span>Rakthdhan</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="request.html">Request</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="admin-login.html" class="admin-btn"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Our Gallery</h1>
+            <p>Capturing moments of hope, compassion, and life-saving acts.</p>
+        </div>
+    </section>
+
+    <section class="gallery-content">
+        <div class="container">
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="donation">Donation Drives</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="team">Our Team</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="donation">
+                    <img src="https://th.bing.com/th/id/OIP.zyMLpN0gvKykFMCSumW9kwHaEe?w=287&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="Blood Donation Drive">
+                    <div class="gallery-overlay">
+                        <h3>Blood Donation Camp</h3>
+                        <p>Community blood drive at City Hall</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <img src="https://th.bing.com/th/id/OIP.E2rulwwzout9VsLxIUdfzwHaDU?w=279&h=156&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="Awareness Event">
+                    <div class="gallery-overlay">
+                        <h3>World Blood Donor Day</h3>
+                        <p>Celebrating donors worldwide</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="team">
+                    <img src="https://th.bing.com/th/id/OIP.McxnooqNhg2sQg_LmnoS3wHaEc?w=276&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="Team Meeting">
+                    <div class="gallery-overlay">
+                        <h3>Team Meeting</h3>
+                        <p>Planning our next initiative</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="donation">
+                    <img src="data:image/webp;base64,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" alt="Blood Donation Drive 2">
+                    <div class="gallery-overlay">
+                        <h3>Corporate Blood Drive</h3>
+                        <p>Employees giving back to the community</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.uonzzc1Ze8pQbkbk1pjsegHaFQ?w=1280&h=908&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Blood Donation Seminar">
+                    <div class="gallery-overlay">
+                        <h3>Educational Seminar</h3>
+                        <p>Teaching the importance of blood donation</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="team">
+                    <img src="https://th.bing.com/th/id/OIP.spJ_qBvxIxkbPGA5rYX0_AHaEK?w=322&h=181&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="Volunteers">
+                    <div class="gallery-overlay">
+                        <h3>Our Volunteers</h3>
+                        <p>Dedicated to saving lives</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="donation">
+                    <img src="https://th.bing.com/th/id/OIP.cXlUpyLa3sSo4O_-gY82-QHaER?w=273&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="Mobile Blood Donation Unit">
+                    <div class="gallery-overlay">
+                        <h3>Mobile Donation Unit</h3>
+                        <p>Bringing donation closer to you</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <img src="https://th.bing.com/th/id/OIP._B-LnWi10Tk3rhi1aCTB3QHaEU?w=293&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="School Blood Donation Program">
+                    <div class="gallery-overlay">
+                        <h3>School Awareness Program</h3>
+                        <p>Educating the next generation</p>
+                    </div>
+                </div>
+                 <div class="gallery-item" data-category="events">
+                    <img src="https://th.bing.com/th/id/OIP.8d14pGsLx9LwDEahuEp1fAHaFm?w=237&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="School Blood Donation Program">
+                    <div class="gallery-overlay">
+                        <h3>School Awareness Program</h3>
+                        <p>Educating the next generation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rakthdhan</h3>
+                    <p>Saving lives through blood donation since 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="donate.html">How to Donate</a></li>
+                        <li><a href="request.html">Request Blood</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +91 6300103141</p>
+                    <p><i class="fas fa-envelope"></i> Rakthdhanhelpdesk@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Narasaraopeta, Andhra Pradesh, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rakthdhan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const img = item.querySelector('img');
+                    const overlay = item.querySelector('.gallery-overlay h3');
+                    openLightbox(img.src, overlay.textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
